@@ -1,0 +1,1329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rebel Coffee Innisfail | Coffee & Café</title>
+
+<style>
+:root{
+    --espresso:#241814;
+    --coffee:#4a2d22;
+    --caramel:#b8753c;
+    --cream:#f7f1e7;
+    --sand:#ead9c2;
+    --white:#fffdf9;
+    --muted:#75675f;
+    --green:#53644d;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+html{scroll-behavior:smooth}
+
+body{
+    font-family:Arial,Helvetica,sans-serif;
+    background:var(--cream);
+    color:var(--espresso);
+    line-height:1.6;
+}
+
+a{text-decoration:none;color:inherit}
+
+.container{
+    width:min(1140px,92%);
+    margin:auto;
+}
+
+/* NAV */
+nav{
+    position:sticky;
+    top:0;
+    z-index:1000;
+    background:rgba(36,24,20,.96);
+    backdrop-filter:blur(10px);
+    color:white;
+}
+
+.nav-inner{
+    min-height:76px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:25px;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.logo-mark{
+    width:43px;
+    height:43px;
+    border:2px solid var(--caramel);
+    border-radius:50%;
+    display:grid;
+    place-items:center;
+    font-size:20px;
+}
+
+.logo-text strong{
+    display:block;
+    font-size:20px;
+    letter-spacing:1px;
+}
+
+.logo-text span{
+    display:block;
+    font-size:10px;
+    letter-spacing:3px;
+    color:#d6b89d;
+}
+
+.nav-links{
+    display:flex;
+    gap:25px;
+    align-items:center;
+}
+
+.nav-links a{
+    font-size:14px;
+    color:#eee;
+}
+
+.nav-links a:hover{color:#e1a66e}
+
+.nav-btn{
+    background:var(--caramel);
+    padding:11px 18px;
+    border-radius:30px;
+    font-weight:bold;
+}
+
+/* HERO */
+.hero{
+    min-height:720px;
+    position:relative;
+    display:flex;
+    align-items:center;
+    background:
+      linear-gradient(90deg,rgba(25,16,13,.9) 0%,rgba(25,16,13,.68) 45%,rgba(25,16,13,.2) 100%),
+      url("https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1800&q=85")
+      center/cover;
+    color:white;
+}
+
+.hero-content{
+    max-width:700px;
+    padding:90px 0;
+}
+
+.eyebrow{
+    color:#e5a36a;
+    text-transform:uppercase;
+    letter-spacing:4px;
+    font-size:13px;
+    font-weight:bold;
+    margin-bottom:18px;
+}
+
+.hero h1{
+    font-family:Georgia,serif;
+    font-size:clamp(48px,7vw,88px);
+    line-height:.98;
+    margin-bottom:25px;
+}
+
+.hero h1 span{color:#e2a16a}
+
+.hero p{
+    max-width:580px;
+    color:#eee1d5;
+    font-size:18px;
+    margin-bottom:35px;
+}
+
+.buttons{
+    display:flex;
+    gap:14px;
+    flex-wrap:wrap;
+}
+
+.btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    padding:14px 23px;
+    border-radius:4px;
+    font-weight:bold;
+    font-size:14px;
+    transition:.25s;
+}
+
+.btn-primary{
+    background:var(--caramel);
+    color:white;
+}
+
+.btn-primary:hover{background:#d28c50;transform:translateY(-2px)}
+
+.btn-light{
+    border:1px solid rgba(255,255,255,.6);
+    color:white;
+}
+
+.btn-light:hover{background:white;color:var(--espresso)}
+
+.hero-note{
+    margin-top:45px;
+    display:flex;
+    gap:30px;
+    flex-wrap:wrap;
+    color:#e7d8cb;
+    font-size:13px;
+}
+
+.hero-note strong{
+    display:block;
+    color:white;
+    font-size:15px;
+}
+
+/* INTRO */
+.intro{
+    padding:95px 0;
+    background:var(--white);
+}
+
+.intro-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:70px;
+    align-items:center;
+}
+
+.section-label{
+    color:var(--caramel);
+    font-size:12px;
+    letter-spacing:3px;
+    font-weight:bold;
+    text-transform:uppercase;
+    margin-bottom:15px;
+}
+
+h2{
+    font-family:Georgia,serif;
+    font-size:clamp(34px,4vw,54px);
+    line-height:1.08;
+    margin-bottom:20px;
+}
+
+.intro p{
+    color:var(--muted);
+    margin-bottom:20px;
+    font-size:16px;
+}
+
+.image-card{
+    position:relative;
+}
+
+.image-card img{
+    width:100%;
+    height:500px;
+    object-fit:cover;
+    border-radius:4px;
+}
+
+.image-caption{
+    position:absolute;
+    bottom:25px;
+    left:25px;
+    right:25px;
+    background:rgba(36,24,20,.88);
+    color:white;
+    padding:18px 20px;
+    border-left:4px solid var(--caramel);
+}
+
+/* MENU */
+.menu{
+    padding:100px 0;
+    background:#eee3d3;
+}
+
+.section-heading{
+    text-align:center;
+    max-width:700px;
+    margin:0 auto 55px;
+}
+
+.section-heading p{
+    color:var(--muted);
+}
+
+.menu-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.menu-card{
+    background:white;
+    padding:32px;
+    border-top:4px solid var(--caramel);
+    transition:.25s;
+}
+
+.menu-card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 15px 35px rgba(36,24,20,.1);
+}
+
+.menu-icon{
+    font-size:34px;
+    margin-bottom:17px;
+}
+
+.menu-card h3{
+    font-family:Georgia,serif;
+    font-size:25px;
+    margin-bottom:12px;
+}
+
+.menu-card p{
+    color:var(--muted);
+    font-size:14px;
+}
+
+/* EXPERIENCE */
+.experience{
+    padding:100px 0;
+    background:var(--espresso);
+    color:white;
+}
+
+.exp-grid{
+    display:grid;
+    grid-template-columns:1.1fr .9fr;
+    gap:60px;
+    align-items:center;
+}
+
+.experience p{
+    color:#d5c6bc;
+    margin-bottom:20px;
+}
+
+.exp-list{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:18px;
+    margin-top:30px;
+}
+
+.exp-item{
+    padding:20px;
+    background:rgba(255,255,255,.06);
+    border-left:2px solid var(--caramel);
+}
+
+.exp-item strong{
+    display:block;
+    margin-bottom:5px;
+}
+
+.exp-item span{
+    color:#b9aaa0;
+    font-size:13px;
+}
+
+.exp-image img{
+    width:100%;
+    height:470px;
+    object-fit:cover;
+    border-radius:4px;
+}
+
+/* LOCAL */
+.local{
+    padding:100px 0;
+    background:var(--white);
+}
+
+.local-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
+
+.local-card{
+    position:relative;
+    overflow:hidden;
+    min-height:320px;
+    border-radius:4px;
+}
+
+.local-card img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    position:absolute;
+    inset:0;
+    transition:.5s;
+}
+
+.local-card:hover img{transform:scale(1.06)}
+
+.local-card::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(transparent 35%,rgba(20,12,9,.9));
+}
+
+.local-content{
+    position:absolute;
+    bottom:0;
+    z-index:2;
+    padding:25px;
+    color:white;
+}
+
+.local-content h3{
+    font-family:Georgia,serif;
+    font-size:25px;
+    margin-bottom:5px;
+}
+
+.local-content p{
+    font-size:13px;
+    color:#e8ddd5;
+}
+
+/* CTA */
+.cta{
+    padding:85px 0;
+    background:
+      linear-gradient(90deg,rgba(74,45,34,.94),rgba(74,45,34,.76)),
+      url("https://images.unsplash.com/photo-1445116572660-236099ec97a0?auto=format&fit=crop&w=1800&q=85")
+      center/cover;
+    color:white;
+    text-align:center;
+}
+
+.cta h2{max-width:750px;margin:0 auto 18px}
+
+.cta p{
+    max-width:650px;
+    margin:0 auto 30px;
+    color:#e9dbd1;
+}
+
+/* CONTACT */
+.contact{
+    padding:100px 0;
+    background:#f3eadf;
+}
+
+.contact-grid{
+    display:grid;
+    grid-template-columns:.8fr 1.2fr;
+    gap:40px;
+}
+
+.contact-info{
+    background:var(--espresso);
+    color:white;
+    padding:40px;
+}
+
+.contact-info h2{
+    font-size:40px;
+}
+
+.contact-item{
+    margin-top:25px;
+    padding-bottom:20px;
+    border-bottom:1px solid rgba(255,255,255,.12);
+}
+
+.contact-item small{
+    display:block;
+    color:#c99a76;
+    text-transform:uppercase;
+    letter-spacing:2px;
+    font-size:10px;
+    margin-bottom:5px;
+}
+
+.contact-item span,
+.contact-item a{
+    color:#eee4dc;
+    font-size:15px;
+}
+
+.map iframe{
+    width:100%;
+    height:100%;
+    min-height:470px;
+    border:0;
+}
+
+/* TECHNIZEN */
+.technizen{
+    padding:80px 0;
+    background:#fff;
+}
+
+.tech-box{
+    background:linear-gradient(135deg,#f5efe8,#fffaf5);
+    border:1px solid #e6d8ca;
+    padding:55px;
+    text-align:center;
+    border-radius:8px;
+}
+
+.tech-tag{
+    display:inline-block;
+    background:#241814;
+    color:white;
+    padding:8px 14px;
+    font-size:11px;
+    letter-spacing:2px;
+    font-weight:bold;
+    border-radius:30px;
+    margin-bottom:20px;
+}
+
+.tech-box h2{
+    font-size:42px;
+    margin-bottom:12px;
+}
+
+.price{
+    font-size:26px;
+    font-weight:bold;
+    color:var(--caramel);
+    margin:18px 0;
+}
+
+.price span{
+    color:#6f625b;
+    font-size:14px;
+    font-weight:normal;
+}
+
+.benefits{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    flex-wrap:wrap;
+    margin:25px auto 30px;
+    max-width:900px;
+}
+
+.benefit{
+    background:white;
+    border:1px solid #e7ddd4;
+    padding:9px 13px;
+    font-size:12px;
+    color:#5c4d45;
+}
+
+/* FOOTER */
+footer{
+    background:#18110f;
+    color:#cfc2ba;
+    padding:50px 0 0;
+}
+
+.footer-grid{
+    display:grid;
+    grid-template-columns:1.4fr 1fr 1fr;
+    gap:40px;
+    padding-bottom:40px;
+}
+
+footer h3{
+    color:white;
+    font-family:Georgia,serif;
+    margin-bottom:15px;
+}
+
+footer p{
+    font-size:13px;
+    color:#a99b93;
+}
+
+footer a{
+    color:#cdb29f;
+}
+
+.footer-bottom{
+    border-top:1px solid rgba(255,255,255,.1);
+    text-align:center;
+    padding:25px 0;
+    font-size:12px;
+    color:#8e827b;
+}
+
+.footer-bottom a{color:#d89b6a}
+
+/* FLOATING WHATSAPP */
+.whatsapp{
+    position:fixed;
+    right:22px;
+    bottom:22px;
+    width:58px;
+    height:58px;
+    border-radius:50%;
+    background:#25d366;
+    color:white;
+    display:grid;
+    place-items:center;
+    font-size:27px;
+    box-shadow:0 8px 25px rgba(0,0,0,.25);
+    z-index:2000;
+}
+
+/* POPUP */
+.popup-overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(15,9,7,.78);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    z-index:5000;
+    padding:20px;
+}
+
+.popup{
+    width:min(540px,100%);
+    background:#fffaf4;
+    color:var(--espresso);
+    padding:42px;
+    border-radius:8px;
+    text-align:center;
+    box-shadow:0 25px 70px rgba(0,0,0,.35);
+}
+
+.popup-logo{
+    width:58px;
+    height:58px;
+    margin:0 auto 20px;
+    border-radius:50%;
+    background:var(--espresso);
+    color:#e1a06a;
+    display:grid;
+    place-items:center;
+    font-size:25px;
+}
+
+.popup h2{
+    font-size:31px;
+}
+
+.popup p{
+    color:#6f625b;
+    font-size:14px;
+    margin-bottom:15px;
+}
+
+.popup strong{color:var(--caramel)}
+
+.popup-actions{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-top:25px;
+}
+
+/* MOBILE */
+@media(max-width:850px){
+    .nav-links{display:none}
+
+    .hero{min-height:650px}
+
+    .intro-grid,
+    .exp-grid,
+    .contact-grid{
+        grid-template-columns:1fr;
+    }
+
+    .menu-grid,
+    .local-grid{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .footer-grid{
+        grid-template-columns:1fr 1fr;
+    }
+
+    .image-card img{height:380px}
+}
+
+@media(max-width:560px){
+    .nav-inner{min-height:65px}
+
+    .logo-text strong{font-size:16px}
+
+    .hero h1{font-size:50px}
+
+    .hero p{font-size:16px}
+
+    .menu-grid,
+    .local-grid,
+    .footer-grid,
+    .exp-list{
+        grid-template-columns:1fr;
+    }
+
+    .intro,
+    .menu,
+    .experience,
+    .local,
+    .contact{
+        padding:70px 0;
+    }
+
+    .tech-box{padding:35px 20px}
+
+    .tech-box h2{font-size:32px}
+
+    .contact-info{padding:30px}
+
+    .popup{padding:32px 22px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- TECHNIZEN POPUP -->
+<div class="popup-overlay" id="techPopup">
+    <div class="popup">
+        <div class="popup-logo">☕</div>
+
+        <div class="section-label">Website Concept</div>
+
+        <h2>Sample Website by Technizen Solutions</h2>
+
+        <p>
+            This is a sample website concept created by
+            <strong>Technizen Solutions</strong>.
+        </p>
+
+        <p>
+            All rights reserved to Technizen Solutions.
+            Want a professional website for your own business?
+        </p>
+
+        <p>
+            Visit <strong>technizen.com.au</strong> or contact us directly.
+        </p>
+
+        <p>
+            WhatsApp: <strong>+61 3 4236 1236</strong>
+        </p>
+
+        <div class="popup-actions">
+            <a class="btn btn-primary"
+               href="https://wa.me/61342361236"
+               target="_blank">
+                Contact Technizen
+            </a>
+
+            <button class="btn"
+                    onclick="closePopup()"
+                    style="background:#241814;color:white;border:0;cursor:pointer;">
+                Continue to Website
+            </button>
+        </div>
+    </div>
+</div>
+
+
+<!-- NAVIGATION -->
+<nav>
+    <div class="container nav-inner">
+
+        <a href="#" class="logo">
+            <div class="logo-mark">R</div>
+            <div class="logo-text">
+                <strong>REBEL COFFEE</strong>
+                <span>INNISFAIL</span>
+            </div>
+        </a>
+
+        <div class="nav-links">
+            <a href="#about">About</a>
+            <a href="#menu">Coffee & Food</a>
+            <a href="#experience">Experience</a>
+            <a href="#contact">Contact</a>
+
+            <a class="nav-btn"
+               href="https://wa.me/61342361236"
+               target="_blank">
+                Enquire
+            </a>
+        </div>
+
+    </div>
+</nav>
+
+
+<!-- HERO -->
+<section class="hero">
+
+    <div class="container">
+        <div class="hero-content">
+
+            <div class="eyebrow">Coffee · Food · Innisfail</div>
+
+            <h1>
+                Coffee with a little
+                <span>attitude.</span>
+            </h1>
+
+            <p>
+                A relaxed coffee stop in the heart of Innisfail.
+                Great coffee, good food and a welcoming place to
+                slow down, catch up or grab your next cup on the go.
+            </p>
+
+            <div class="buttons">
+                <a href="#contact" class="btn btn-primary">
+                    FIND US
+                </a>
+
+                <a href="tel:+61487306043" class="btn btn-light">
+                    CALL 0487 306 043
+                </a>
+            </div>
+
+            <div class="hero-note">
+                <div>
+                    <strong>131A Edith Street</strong>
+                    Innisfail QLD
+                </div>
+
+                <div>
+                    <strong>Locally Loved</strong>
+                    Coffee & Café
+                </div>
+
+                <div>
+                    <strong>Open for Coffee</strong>
+                    Drop in & say hello
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</section>
+
+
+<!-- ABOUT -->
+<section class="intro" id="about">
+
+    <div class="container intro-grid">
+
+        <div>
+            <div class="section-label">Welcome to Rebel</div>
+
+            <h2>Your local coffee stop, done differently.</h2>
+
+            <p>
+                Rebel Coffee Innisfail is all about keeping coffee
+                simple, enjoyable and memorable.
+            </p>
+
+            <p>
+                Whether you're starting the morning, meeting a friend,
+                taking a break from the day or simply looking for a
+                good coffee in Innisfail, Rebel Coffee is a place to
+                settle in and enjoy the moment.
+            </p>
+
+            <a href="#contact" class="btn btn-primary">
+                VISIT REBEL COFFEE
+            </a>
+        </div>
+
+        <div class="image-card">
+            <img
+                src="https://images.unsplash.com/photo-1511081692775-05d0f180a065?auto=format&fit=crop&w=1100&q=85"
+                alt="Fresh coffee">
+            <div class="image-caption">
+                <strong>Good coffee. Good conversations.</strong><br>
+                <small>A relaxed café experience in Innisfail.</small>
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- COFFEE & FOOD -->
+<section class="menu" id="menu">
+
+    <div class="container">
+
+        <div class="section-heading">
+            <div class="section-label">The Rebel Menu</div>
+
+            <h2>Something for every coffee break.</h2>
+
+            <p>
+                A simple café experience built around quality coffee,
+                tasty food and the kind of atmosphere you want to
+                come back to.
+            </p>
+        </div>
+
+        <div class="menu-grid">
+
+            <div class="menu-card">
+                <div class="menu-icon">☕</div>
+                <h3>Barista Coffee</h3>
+                <p>
+                    Start your day with a freshly prepared coffee,
+                    from a quick morning pick-me-up to a relaxed
+                    afternoon cup.
+                </p>
+            </div>
+
+            <div class="menu-card">
+                <div class="menu-icon">🥐</div>
+                <h3>Café Favourites</h3>
+                <p>
+                    Enjoy something delicious alongside your coffee
+                    when you need a satisfying breakfast or café break.
+                </p>
+            </div>
+
+            <div class="menu-card">
+                <div class="menu-icon">🍰</div>
+                <h3>Sweet Treats</h3>
+                <p>
+                    Make your coffee break a little sweeter with a
+                    tempting treat to enjoy with your favourite brew.
+                </p>
+            </div>
+
+            <div class="menu-card">
+                <div class="menu-icon">🥪</div>
+                <h3>Light Bites</h3>
+                <p>
+                    Perfect for a casual lunch, quick bite or something
+                    to enjoy while catching up with friends.
+                </p>
+            </div>
+
+            <div class="menu-card">
+                <div class="menu-icon">🧊</div>
+                <h3>Cold Refreshments</h3>
+                <p>
+                    Cool down and refresh with a chilled drink when
+                    Queensland's tropical weather calls for it.
+                </p>
+            </div>
+
+            <div class="menu-card">
+                <div class="menu-icon">❤️</div>
+                <h3>Made for Locals</h3>
+                <p>
+                    A welcoming place for locals, visitors and everyone
+                    looking for their next favourite coffee stop.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- EXPERIENCE -->
+<section class="experience" id="experience">
+
+    <div class="container exp-grid">
+
+        <div>
+
+            <div class="section-label">The Rebel Experience</div>
+
+            <h2>Come for the coffee. Stay for the vibe.</h2>
+
+            <p>
+                A good café is more than what's in the cup.
+                It's the friendly greeting, the familiar faces,
+                the smell of freshly made coffee and that little
+                pause in the middle of a busy day.
+            </p>
+
+            <p>
+                Rebel Coffee brings together a relaxed atmosphere
+                and a straightforward café experience in the heart
+                of Innisfail.
+            </p>
+
+            <div class="exp-list">
+
+                <div class="exp-item">
+                    <strong>☕ Coffee First</strong>
+                    <span>A proper coffee break whenever you need one.</span>
+                </div>
+
+                <div class="exp-item">
+                    <strong>🥐 Café Food</strong>
+                    <span>Simple favourites to pair with your coffee.</span>
+                </div>
+
+                <div class="exp-item">
+                    <strong>👋 Friendly Atmosphere</strong>
+                    <span>A relaxed place to meet and catch up.</span>
+                </div>
+
+                <div class="exp-item">
+                    <strong>📍 Local Spot</strong>
+                    <span>Conveniently located on Edith Street.</span>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="exp-image">
+            <img
+                src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1100&q=85"
+                alt="Coffee shop atmosphere">
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- LOCAL AREA -->
+<section class="local">
+
+    <div class="container">
+
+        <div class="section-heading">
+            <div class="section-label">Around Innisfail</div>
+
+            <h2>Make Rebel part of your day.</h2>
+
+            <p>
+                Stop in before exploring the Cassowary Coast,
+                while you're shopping around town, or simply
+                when it's time for coffee.
+            </p>
+        </div>
+
+        <div class="local-grid">
+
+            <div class="local-card">
+                <img
+                    src="https://images.unsplash.com/photo-1523731407965-2430cd12f5e4?auto=format&fit=crop&w=900&q=80"
+                    alt="Tropical Queensland">
+                <div class="local-content">
+                    <h3>Explore Innisfail</h3>
+                    <p>Take a break while discovering the local area.</p>
+                </div>
+            </div>
+
+            <div class="local-card">
+                <img
+                    src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=900&q=80"
+                    alt="Coffee shop">
+                <div class="local-content">
+                    <h3>Coffee & Catch Ups</h3>
+                    <p>The perfect place for a relaxed conversation.</p>
+                </div>
+            </div>
+
+            <div class="local-card">
+                <img
+                    src="https://images.unsplash.com/photo-1498804103079-a6351b050096?auto=format&fit=crop&w=900&q=80"
+                    alt="Fresh coffee">
+                <div class="local-content">
+                    <h3>Your Next Cup</h3>
+                    <p>Drop by Edith Street when coffee calls.</p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CTA -->
+<section class="cta">
+
+    <div class="container">
+
+        <div class="section-label">Ready for a coffee?</div>
+
+        <h2>Take a break. Grab a coffee. Enjoy Innisfail.</h2>
+
+        <p>
+            Find Rebel Coffee on Edith Street and make your next
+            coffee break a little better.
+        </p>
+
+        <div class="buttons" style="justify-content:center;">
+            <a href="#contact" class="btn btn-primary">
+                GET DIRECTIONS
+            </a>
+
+            <a href="tel:+61487306043" class="btn btn-light">
+                CALL THE CAFÉ
+            </a>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+
+    <div class="container contact-grid">
+
+        <div class="contact-info">
+
+            <div class="section-label">Find Us</div>
+
+            <h2>Come say hello.</h2>
+
+            <div class="contact-item">
+                <small>Address</small>
+                <span>
+                    131A Edith St,<br>
+                    Innisfail QLD 4860,<br>
+                    Australia
+                </span>
+            </div>
+
+            <div class="contact-item">
+                <small>Phone</small>
+                <a href="tel:+61487306043">
+                    0487 306 043
+                </a>
+            </div>
+
+            <div class="contact-item">
+                <small>Email</small>
+                <a href="mailto:rebelcoffeeinnisfail@gmail.com">
+                    rebelcoffeeinnisfail@gmail.com
+                </a>
+            </div>
+
+            <div class="contact-item">
+                <small>Location</small>
+                <span>
+                    Edith Street · Innisfail · Queensland
+                </span>
+            </div>
+
+            <div style="margin-top:30px;">
+                <a
+                    href="https://www.google.com/maps/place/Rebel+Coffee+Innisfail/@-17.5259433,146.0284167,16z"
+                    target="_blank"
+                    class="btn btn-primary">
+                    OPEN IN GOOGLE MAPS
+                </a>
+            </div>
+
+        </div>
+
+        <div class="map">
+            <iframe
+                src="https://www.google.com/maps?q=Rebel%20Coffee%20Innisfail%2C%20131A%20Edith%20St%2C%20Innisfail%20QLD%204860&output=embed"
+                loading="lazy"
+                allowfullscreen>
+            </iframe>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- TECHNIZEN PROMO -->
+<section class="technizen">
+
+    <div class="container">
+
+        <div class="tech-box">
+
+            <div class="tech-tag">
+                WEBSITE BY TECHNIZEN SOLUTIONS
+            </div>
+
+            <div class="section-label">
+                LOVE THIS WEBSITE?
+            </div>
+
+            <h2>
+                We Can Build A Similar Or Even Better Website For You.
+            </h2>
+
+            <p>
+                Give your business a professional online presence
+                with your own custom website and domain like
+                <strong>yourbusiness.com.au</strong>.
+            </p>
+
+            <div class="price">
+                Single page site starting A$299 for first year
+                <span> · Renewal 60% OFF</span>
+            </div>
+
+            <div class="benefits">
+                <div class="benefit">✓ Own Domain</div>
+                <div class="benefit">✓ Brand Protection</div>
+                <div class="benefit">✓ 24×7 Availability</div>
+                <div class="benefit">✓ More Awareness</div>
+                <div class="benefit">✓ Booking & Enquiries</div>
+                <div class="benefit">✓ Organic Visibility</div>
+                <div class="benefit">✓ Professional Credibility</div>
+                <div class="benefit">✓ Mobile Friendly</div>
+                <div class="benefit">✓ More Enquiries</div>
+            </div>
+
+            <div class="buttons" style="justify-content:center;">
+
+                <a
+                    href="https://wa.me/61342361236"
+                    target="_blank"
+                    class="btn btn-primary">
+                    BUILD MY WEBSITE
+                </a>
+
+                <a
+                    href="https://technizen.com.au/pay299"
+                    target="_blank"
+                    class="btn"
+                    style="background:#241814;color:white;">
+                    Get this template
+                </a>
+
+                <a
+                    href="https://technizen.com.au/promo"
+                    target="_blank"
+                    class="btn"
+                    style="border:1px solid #241814;color:#241814;">
+                    Browse other templates
+                </a>
+
+            </div>
+
+            <p style="margin-top:25px;font-size:12px;color:#887970;">
+                Custom design · Custom domain · Business-focused website
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+<footer>
+
+    <div class="container">
+
+        <div class="footer-grid">
+
+            <div>
+                <h3>Rebel Coffee Innisfail</h3>
+
+                <p>
+                    Coffee, café favourites and a relaxed place
+                    to enjoy a break in Innisfail.
+                </p>
+            </div>
+
+            <div>
+                <h3>Visit</h3>
+
+                <p>
+                    131A Edith St<br>
+                    Innisfail QLD 4860<br>
+                    Australia
+                </p>
+            </div>
+
+            <div>
+                <h3>Contact</h3>
+
+                <p>
+                    <a href="tel:+61487306043">0487 306 043</a><br>
+                    <a href="mailto:rebelcoffeeinnisfail@gmail.com">
+                        rebelcoffeeinnisfail@gmail.com
+                    </a>
+                </p>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom" id="7lbpme">
+
+            This sample website was developed by
+            <a href="https://technizen.in/">Technizen Solutions</a>.
+
+            <br><br>
+
+            Want a website like this for your business?
+            Contact Technizen Solutions.
+
+            <br><br>
+
+            © 2026 Technizen Solutions · Sample Website Concept
+
+        </div>
+
+    </div>
+
+</footer>
+
+
+<!-- FLOATING TECHNIZEN WHATSAPP -->
+<a
+    href="https://wa.me/61342361236"
+    target="_blank"
+    class="whatsapp"
+    aria-label="Contact Technizen Solutions on WhatsApp">
+    ☎
+</a>
+
+
+<script>
+function closePopup(){
+    document.getElementById("techPopup").style.display="none";
+}
+
+document.getElementById("techPopup").addEventListener("click", function(e){
+    if(e.target === this){
+        closePopup();
+    }
+});
+</script>
+
+</body>
+</html>
